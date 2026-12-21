@@ -67,10 +67,22 @@ namespace VehicleSelector
         private string LastScenarioPath;
         private string LastVehiclePath;
 
+        /// <summary>BveEX が BVE5 と BVE6 で状態を共有しても困らないよう、BVE5 で動かないことはここに反映しない (<see cref="IsSupported"/> で判断する)。</summary>
         public bool IsEnabled { get; set; } = true;
+
+        /// <summary>BVE6 で読み込まれたか。BVE5 では何もしない。</summary>
+        private static bool IsSupported => App.Instance.BveVersion.Major >= 6;
+
+        public override string Description => IsSupported ? base.Description : "BVE5 では動作しません (BVE6 専用)。";
 
         public PluginMain(PluginBuilder builder) : base(builder)
         {
+            if (!IsSupported)
+            {
+                Log($"Disabled: BVE {App.Instance.BveVersion} is not supported.");
+                return;
+            }
+
             string location = string.IsNullOrEmpty(Location) ? typeof(PluginMain).Assembly.Location : Location;
             string settingsPath = Path.Combine(Path.GetDirectoryName(location), Path.GetFileNameWithoutExtension(location) + ".settings.xml");
             Settings = Settings.Load(settingsPath);
@@ -357,6 +369,8 @@ namespace VehicleSelector
 
         public override void Dispose()
         {
+            if (!IsSupported) return;
+
             BveHacker.ScenarioOpened -= OnScenarioOpened;
             BveHacker.ScenarioCreated -= OnScenarioCreated;
             VehicleLoadPatch.Dispose();
