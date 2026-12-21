@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <OutputType>Library</OutputType>
+    <AssemblyName>VehicleSelector</AssemblyName>
+    <RootNamespace>VehicleSelector</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <UseWindowsForms>true</UseWindowsForms>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+
+    <!-- BveEX 本体のインストール先 (BveEx.Caller.InputDevice.txt に書かれている場所 + \2.0) -->
+    <BveExDir Condition="'$(BveExDir)' == ''">C:\Users\Public\Documents\BveEx\2.0</BveExDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- BveEX 本体に同梱されているものを使うので、出力にはコピーしない -->
+    <Reference Include="BveEx.PluginHost"><HintPath>$(BveExDir)\BveEx.PluginHost.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="BveTypes"><HintPath>$(BveExDir)\BveTypes.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="TypeWrapping"><HintPath>$(BveExDir)\TypeWrapping.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="FastMember"><HintPath>$(BveExDir)\FastMember.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="ObjectiveHarmonyPatch"><HintPath>$(BveExDir)\ObjectiveHarmonyPatch.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="FastCaching"><HintPath>$(BveExDir)\FastCaching.dll</HintPath><Private>False</Private></Reference>
+  </ItemGroup>
+
+  <!-- 32bit ATS プラグイン中継用のネイティブ バイナリ (Native\build.cmd でビルド)。中継 DLL は埋め込み、32bit ホストは別ファイルとして DLL の隣の VehicleSelector\ に置く -->
+  <ItemGroup>
+    <EmbeddedResource Include="Native\bin\AtsBridge64.dll" LogicalName="VehicleSelector.Native.AtsBridge64.dll" />
+    <None Include="Native\bin\AtsHost32.exe" Link="VehicleSelector\AtsHost32.exe" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <Target Name="BuildNative" BeforeTargets="BeforeBuild" Condition="!Exists('Native\bin\AtsBridge64.dll') Or !Exists('Native\bin\AtsHost32.exe')">
+    <Exec Command="&quot;$(MSBuildProjectDirectory)\Native\build.cmd&quot;" />
+  </Target>
+
+</Project>

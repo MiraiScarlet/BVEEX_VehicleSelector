@@ -1,0 +1,11 @@
+# ビルド生成物
+bin/
+obj/
+
+# Visual Studio
+.vs/
+*.user
+
+# 実行時のログ・設定
+*.log
+*.settings.xml
