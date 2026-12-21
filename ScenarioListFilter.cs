@@ -47,7 +47,7 @@ namespace VehicleSelector
             toolStrip.Items.Add(Separator);
             MissingVehicle = CreateCategory(toolStrip, "車両未指定", settings.ShowMissingVehicle, missingForeColor, missingBackColor);
             VehicleNotFound = CreateCategory(toolStrip, "車両ファイルなし", settings.ShowVehicleNotFound, notFoundForeColor, notFoundBackColor);
-            Ats32 = CreateCategory(toolStrip, "32bit ATS のみ", settings.ShowAts32, ats32ForeColor, ats32BackColor);
+            Ats32 = CreateCategory(toolStrip, "BVE5専用車両指定", settings.ShowAts32, ats32ForeColor, ats32BackColor);
 
             CheckBox useSpecifiedVehicle = new CheckBox
             {
