@@ -31,7 +31,7 @@ namespace VehicleSelector
         private const string VehicleNotFoundTitle = "(車両ファイルなし)";
         private static readonly System.Drawing.Color VehicleNotFoundForeColor = System.Drawing.Color.FromArgb(0xA0, 0x10, 0x48);
         private static readonly System.Drawing.Color VehicleNotFoundBackColor = System.Drawing.Color.FromArgb(0xFD, 0xE2, 0xEA);
-        private const string Ats32Mark = "(32bit ATS)";
+        private const string Ats32Mark = "(BVE5専用)";
         private static readonly System.Drawing.Color Ats32ForeColor = System.Drawing.Color.FromArgb(0x60, 0x30, 0x98);
         private static readonly System.Drawing.Color Ats32BackColor = System.Drawing.Color.FromArgb(0xF0, 0xE6, 0xFC);
         private static readonly System.Drawing.Color MissingVehicleForeColor = System.Drawing.Color.FromArgb(0xB0, 0x30, 0x00);
